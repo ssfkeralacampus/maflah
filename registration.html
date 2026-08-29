@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maflah Rabeeu Quiz - Online Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f4c5c 0%, #1a7a8a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f4c5c 0%, #1a7a8a 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .event-details {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        .event-details p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a7a8a;
+            box-shadow: 0 0 0 3px rgba(26, 122, 138, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0f4c5c 0%, #1a7a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(26, 122, 138, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Maflah Rabeeu Quiz</h1>
+            <p>Online Quiz Competition</p>
+            <div class="event-details">
+                <p>📅 Quiz Date: September 07, 2026</p>
+                <p>⏰ Registration Deadline: September 06, 2026 | 10 PM</p>
+                <p>🏆 Prize Pool: 3,000 INR</p>
+                <p>� Open to All</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <span class="error" id="nameError">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                    <span class="error" id="phoneError">Please enter a valid phone number</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Register Now</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>Maflah Meelad Sammelanam</p>
+        </div>
+    </div>
+
+    <script>
+        // WhatsApp Group Link - Replace with your actual WhatsApp group link
+        const WHATSAPP_LINK = 'https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE';
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            // Validation
+            let isValid = true;
+            
+            if (name === '') {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (phone === '' || !validatePhone(phone)) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // If validation passes, redirect to WhatsApp
+            if (isValid) {
+                // Show success message
+                alert(`Thank you ${name}! 🎉\n\nYou have successfully registered for Maflah Rabeeu Quiz.\n\nQuiz Date: September 07, 2026\nPrize Pool: 3,000 INR\n\nYou will now be redirected to join our WhatsApp group for updates.`);
+                
+                // Redirect to WhatsApp group
+                window.location.href = WHATSAPP_LINK;
+            }
+        });
+
+        function validatePhone(phone) {
+            // Remove spaces and special characters
+            const cleanPhone = phone.replace(/[^\d]/g, '');
+            
+            // Check if phone number has at least 10 digits
+            return cleanPhone.length >= 10;
+        }
+
+        // Allow only numbers in phone input
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value;
+            // Allow numbers, spaces, +, -, and ()
+            e.target.value = value.replace(/[^\d\s\+\-\(\)]/g, '');
+        });
+    </script>
+</body>
+</html>
