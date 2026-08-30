@@ -186,10 +186,20 @@
     </div>
 
     <script>
-        // WhatsApp Group Link - Replace with your actual WhatsApp group link
+        // ============================================
+        // CONFIGURATION - REPLACE WITH YOUR VALUES
+        // ============================================
+        
+        // Replace with your Google Apps Script Web App URL
+        // After deploying the script, you'll get a URL like:
+        // https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKECCtD9h1NPngeKYWYhz6ADYWTxXKRdiQHfwNN0wLYg5W0FYAQGSMAnr6h1BMITb62g/exec';
+        
+        // Replace with your actual WhatsApp group link
         const WHATSAPP_LINK = 'https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE';
 
-        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
             // Clear previous errors
@@ -212,13 +222,46 @@
                 isValid = false;
             }
             
-            // If validation passes, redirect to WhatsApp
+            // If validation passes, submit to Google Sheets and redirect to WhatsApp
             if (isValid) {
-                // Show success message
-                alert(`Thank you ${name}! 🎉\n\nYou have successfully registered for Maflah Rabeeu Quiz.\n\nQuiz Date: September 07, 2026\nPrize Pool: 3,000 INR\n\nYou will now be redirected to join our WhatsApp group for updates.`);
+                // Disable submit button to prevent double submission
+                const submitBtn = document.querySelector('.submit-btn');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
                 
-                // Redirect to WhatsApp group
-                window.location.href = WHATSAPP_LINK;
+                try {
+                    // Send data to Google Apps Script
+                    const response = await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone
+                        })
+                    });
+                    
+                    // Note: With 'no-cors' mode, we can't read the response
+                    // We assume it succeeded if no error was thrown
+                    
+                    // Show success message
+                    alert(`Thank you ${name}! 🎉\n\nYou have successfully registered for Maflah Rabeeu Quiz.\n\nQuiz Date: September 07, 2026\nPrize Pool: 3,000 INR\n\nYou will now be redirected to join our WhatsApp group for updates.`);
+                    
+                    // Redirect to WhatsApp group
+                    window.location.href = WHATSAPP_LINK;
+                    
+                } catch (error) {
+                    console.error('Error submitting form:', error);
+                    alert('Registration submitted! You will now be redirected to WhatsApp.');
+                    window.location.href = WHATSAPP_LINK;
+                } finally {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
             }
         });
 
