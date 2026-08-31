@@ -26,14 +26,14 @@ function doPost(e) {
     if (!sheet) {
       const newSheet = spreadsheet.insertSheet(SHEET_NAME);
       // Add headers
-      newSheet.appendRow(['Timestamp', 'Name', 'Phone Number']);
+      newSheet.appendRow(['Timestamp', 'Name', 'Phone Number', 'Place']);
     }
     
     const targetSheet = spreadsheet.getSheetByName(SHEET_NAME);
     
     // If this is the first entry, add headers
     if (targetSheet.getLastRow() === 0) {
-      targetSheet.appendRow(['Timestamp', 'Name', 'Phone Number']);
+      targetSheet.appendRow(['Timestamp', 'Name', 'Phone Number', 'Place']);
     }
     
     // Get current timestamp
@@ -43,7 +43,8 @@ function doPost(e) {
     targetSheet.appendRow([
       timestamp,
       data.name,
-      data.phone
+      data.phone,
+      data.place
     ]);
     
     // Return success response
@@ -73,7 +74,7 @@ function testScript() {
   if (!sheet) {
     Logger.log('Sheet not found. Creating new sheet...');
     const newSheet = spreadsheet.insertSheet(SHEET_NAME);
-    newSheet.appendRow(['Timestamp', 'Name', 'Phone Number']);
+    newSheet.appendRow(['Timestamp', 'Name', 'Phone Number', 'Place']);
     Logger.log('Sheet created successfully!');
   } else {
     Logger.log('Sheet found: ' + sheet.getName());

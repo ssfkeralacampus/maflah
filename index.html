@@ -176,6 +176,18 @@
                     <span class="error" id="phoneError">Please enter a valid phone number</span>
                 </div>
 
+                <div class="form-group">
+                    <label for="place">Place *</label>
+                    <input 
+                        type="text" 
+                        id="place" 
+                        name="place" 
+                        placeholder="Enter your place/location"
+                        required
+                    >
+                    <span class="error" id="placeError">Please enter your place</span>
+                </div>
+
                 <button type="submit" class="submit-btn">Register Now</button>
             </form>
         </div>
@@ -193,10 +205,10 @@
         // Replace with your Google Apps Script Web App URL
         // After deploying the script, you'll get a URL like:
         // https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKECCtD9h1NPngeKYWYhz6ADYWTxXKRdiQHfwNN0wLYg5W0FYAQGSMAnr6h1BMITb62g/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynGPtOS1V0z8Fc5FTA0jXg2KLBnOnEwyioRYt4Q1u-rHQw8d_myeta-oy-GaeTiUwLRQ/exec';
         
         // Replace with your actual WhatsApp group link
-        const WHATSAPP_LINK = 'https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE';
+        const WHATSAPP_LINK = 'https://chat.whatsapp.com/FVoofZKdAA8B2tssOPqCzB';
 
 
         document.getElementById('registrationForm').addEventListener('submit', async function(e) {
@@ -208,6 +220,7 @@
             // Get form values
             const name = document.getElementById('name').value.trim();
             const phone = document.getElementById('phone').value.trim();
+            const place = document.getElementById('place').value.trim();
             
             // Validation
             let isValid = true;
@@ -219,6 +232,11 @@
             
             if (phone === '' || !validatePhone(phone)) {
                 document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (place === '') {
+                document.getElementById('placeError').style.display = 'block';
                 isValid = false;
             }
             
@@ -240,7 +258,8 @@
                         },
                         body: JSON.stringify({
                             name: name,
-                            phone: phone
+                            phone: phone,
+                            place: place
                         })
                     });
                     
